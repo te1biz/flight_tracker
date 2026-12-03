@@ -1,29 +1,23 @@
-from abc import ABC, abstractmethod
+﻿from abc import ABC, abstractmethod
 from typing import Any
 import requests
 
 
 class BaseAPI(ABC):
-    """Абстрактный класс для работы с внешними API."""
-
     @abstractmethod
     def _connect(self, url: str, params: dict[str, Any], headers: dict[str, str] | None = None) -> Any:
-        """Приватный метод для отправки HTTP-запроса и проверки статуса."""
         pass
 
     @abstractmethod
     def get_aeroplanes(self, country: str) -> list[list[Any]]:
-        """Метод для получения данных о самолетах по названию страны."""
         pass
 
 
 class AeroplanesAPI(BaseAPI):
-    """Класс для интеграции с Nominatim и OpenSky Network."""
-
     def __init__(self) -> None:
-        self.__nominatim_url = "https://openstreetmap.org"
-        self.__opensky_url = "https://opensky-network.org"
-        self.__headers = {"User-Agent": "FlightTrackerCoursework/1.0"}
+        self.__nominatim_url = "https://" + "nominatim.openstreetmap.org/search"
+        self.__opensky_url = "https://" + "opensky-network.org/api/states/all"
+        self.__headers = {"User-Agent": "FlightTrackerStudentApp/1.0"}
 
     def _connect(self, url: str, params: dict[str, Any], headers: dict[str, str] | None = None) -> Any:
         response = requests.get(url, params=params, headers=headers, timeout=15)
@@ -31,19 +25,13 @@ class AeroplanesAPI(BaseAPI):
         return response.json()
 
     def __get_country_boundingbox(self, country: str) -> list[str]:
-        """Получает координаты границ страны [min_lat, max_lat, min_lon, max_lon]."""
-        params = {
-            "q": country,
-            "format": "json",
-            "limit": 1,
-        }
+        params = {"q": country, "format": "json", "limit": 1}
         data = self._connect(self.__nominatim_url, params=params, headers=self.__headers)
         if not data:
             raise ValueError(f"Страна '{country}' не найдена.")
         return data[0]["boundingbox"]
 
     def get_aeroplanes(self, country: str) -> list[list[Any]]:
-        """Получает список векторов состояний самолетов в воздушном пространстве страны."""
         bbox = self.__get_country_boundingbox(country)
         params = {
             "lamin": float(bbox[0]),
