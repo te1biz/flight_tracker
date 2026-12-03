@@ -14,7 +14,9 @@ def user_interaction() -> None:
     api = AeroplanesAPI()
     json_saver = JSONSaver()
 
-    country = input("Введите название страны для поиска (например, Spain или Russia): ").strip()
+    country = input(
+        "Введите название страны для поиска (например, Spain или Russia): "
+    ).strip()
     try:
         raw_data = api.get_aeroplanes(country)
     except Exception as e:

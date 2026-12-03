@@ -2,6 +2,7 @@ import json
 import os
 from abc import ABC, abstractmethod
 from typing import Any
+
 from src.models import Aeroplane
 
 
@@ -36,7 +37,8 @@ class JSONSaver(BaseStorage):
     def __read_file(self) -> list[dict[str, Any]]:
         with open(self.__filename, "r", encoding="utf-8") as file:
             try:
-                return json.load(file)
+                data: list[dict[str, Any]] = json.load(file)
+                return data
             except json.JSONDecodeError:
                 return []
 
@@ -57,10 +59,7 @@ class JSONSaver(BaseStorage):
         data = self.__read_file()
         if not criteria:
             return data
-        return [
-            item for item in data
-            if all(item.get(key) == value for key, value in criteria.items())
-        ]
+        return [item for item in data if all(item.get(key) == value for key, value in criteria.items())]
 
     def delete_aeroplane(self, aeroplane: Aeroplane) -> None:
         """Удаляет самолет из файла по его позывному."""
