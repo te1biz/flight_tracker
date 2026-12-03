@@ -4,7 +4,13 @@ from typing import Any
 class Aeroplane:
     """Класс для представления информации о самолете."""
 
-    __slots__ = ("__callsign", "__origin_country", "__velocity", "__baro_altitude", "__on_ground")
+    __slots__ = (
+        "__callsign",
+        "__origin_country",
+        "__velocity",
+        "__baro_altitude",
+        "__on_ground",
+    )
 
     def __init__(
         self,

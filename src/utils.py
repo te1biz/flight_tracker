@@ -1,7 +1,9 @@
 from src.models import Aeroplane
 
 
-def filter_aeroplanes(aeroplanes: list[Aeroplane], countries: list[str]) -> list[Aeroplane]:
+def filter_aeroplanes(
+    aeroplanes: list[Aeroplane], countries: list[str]
+) -> list[Aeroplane]:
     """Фильтрует самолеты по списку стран регистрации."""
     if not countries:
         return aeroplanes
@@ -9,7 +11,9 @@ def filter_aeroplanes(aeroplanes: list[Aeroplane], countries: list[str]) -> list
     return [a for a in aeroplanes if a.origin_country.lower() in normalized]
 
 
-def get_aeroplanes_by_altitude(aeroplanes: list[Aeroplane], altitude_range: str) -> list[Aeroplane]:
+def get_aeroplanes_by_altitude(
+    aeroplanes: list[Aeroplane], altitude_range: str
+) -> list[Aeroplane]:
     """Фильтрует самолеты по диапазону высот (формат ввода: 'min - max')."""
     if not altitude_range.strip():
         return aeroplanes
